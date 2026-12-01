@@ -34,7 +34,7 @@ End-to-end hybrid recommendation system built using
 real user interaction data from the Steam platform.
 
 - Data ingestion through Steam Web API and Store API.
-- Processing of 414,809 original user-game interactions.
+- Processing of 400,000+ original user-game interactions.
 - Data cleaning, normalization and feature engineering.
 - Collaborative filtering using truncated SVD.
 - Content-based recommendation using TF-IDF.
@@ -53,7 +53,7 @@ FastAPI, Streamlit.
 **Blockchain · Full-Stack Development | Fortris**
 
 Collaborative university-industry project focused
-on decentralized digital voting.
+on decentralized digital voting bases on Spain's Congress of Deputies.
 
 - Integration with the Ethereum Sepolia network.
 - Wallet authentication through WalletConnect.
@@ -184,6 +184,7 @@ Interested in Data Engineering, Machine Learning
 and data-driven software development opportunities.
 
 **Email:** emiliovasver.dev@gmail.com
+**Linkedin**: https://www.linkedin.com/in/luis-emilio-vasquez-vera/
 
 **Languages:** Spanish (Native) · English (B2)
 
