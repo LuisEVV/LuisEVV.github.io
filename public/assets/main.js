@@ -1,5 +1,5 @@
 import { copy, profile, steamInteractions, projectDetails, projects, jobs, tools, degrees, stages } from './data.js';
-import { grid, readPalette, sprite, startMascot, startWorld } from './pixels.js';
+import { drawIcon, grid, readPalette, startMascot, startWorld } from './pixels.js';
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
@@ -319,13 +319,7 @@ function drawBackdrop() {
 }
 
 function redraw() {
-  for (const canvas of $$('canvas[data-icon]')) {
-    const size = Math.floor(canvas.width / 12);
-    const padding = Math.floor((canvas.width - size * 10) / 2);
-    const context = canvas.getContext('2d');
-    context.clearRect(0, 0, canvas.width, canvas.height);
-    sprite(context, canvas.dataset.icon, padding, padding, size);
-  }
+  $$('canvas[data-icon]').forEach(drawIcon);
   drawBackdrop();
   mascot.redraw();
   world.redraw();

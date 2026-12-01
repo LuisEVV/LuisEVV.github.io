@@ -13,8 +13,10 @@ const shapes = {
   vote: ['....111...','...12221..','..12221...','1111111111','1222222221','1211111121','1222222221','1222222221','1222222221','1111111111'],
   check: ['..........','..111111..','.12222221.','1222222221','1222221421','1242214421','1224142221','1222422221','.12222221.','..111111..'],
   disk: ['1111111111','1233333221','1233313221','1233333221','1222222221','1211111121','1233333321','1233333321','1233333321','1111111111'],
-  source: ['.111111...','.1222221..','.12222221.','.12211111.','.12222221.','.12111121.','.12222221.','.12111121.','.12222221.','.11111111.'],
-  gear: ['....11....','..1.11.1..','.11111111.','..112211..','1112..2111','1112..2111','..112211..','.11111111.','..1.11.1..','....11....'],
+  source: ['111111....','1222221...','12222211..','122222221.','121111221.','122222221.','121111121.','122222221.','121111121.','122222221.','111111111.'],
+  gear: ['....111....','..1122211..','..1222221..','.122111221.','11213.31211','1221...1221','11213.31211','.122111221.','..1222221..','..1122211..','....111....'],
+  'hero-database': ['..1111111..','.122222221.','12222222221','11122222111','12211111221','12222222221','11122222111','12211111221','12222222221','.122222221.','..1111111..'],
+  arrow: ['.....1...','......1..','.......1.','111111111','.......1.','......1..','.....1...'],
   briefcase: ['...1111...','...1221...','1111111111','1222222221','1222222221','1111111111','1222112221','1222222221','1222222221','1111111111'],
   chip: ['..1.11.1..','..111111..','1112222111','.12222221.','1122222211','1122222211','.12222221.','1112222111','..111111..','..1.11.1..'],
   cap: ['..........','....11....','..111111..','1111111111','.11111111.','..1111111.','..1222211.','..1111111.','........1.','..........'],
@@ -33,7 +35,9 @@ export function readPalette() {
     4: get('--pixel-shade'),
     bg: get('--quiet'),
     line: get('--grid'),
-    ink: get('--ink')
+    ink: get('--ink'),
+    visor: get('--mascot-visor'),
+    eyes: get('--mascot-eyes')
   };
 }
 
@@ -61,6 +65,16 @@ export function sprite(ctx, name, x, y, size, { look = 0, blink = false, happy =
       ctx.fillRect(x + 4 * size, y + 7 * size, 2 * size, size);
     }
   }
+}
+
+export function drawIcon(canvas) {
+  const name = canvas.dataset.icon;
+  const shape = shapes[name] || shapes.robot;
+  const width = Math.max(...shape.map(row => row.length));
+  const size = Math.floor(canvas.width / (Math.max(width, shape.length) + 2));
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  sprite(ctx, name, (canvas.width - width * size) / 2, (canvas.height - shape.length * size) / 2, size);
 }
 
 export function grid(ctx, width, height, step = 16, transparent = false) {
@@ -91,9 +105,53 @@ export function startMascot(canvas, preference) {
 
   function redraw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = colors.ink;
-    for (let x = 14; x < 145; x += 16) ctx.fillRect(x, 149, 9, 3);
-    sprite(ctx, 'robot', 20, 29, 12, { look, blink });
+    const unit = 5;
+    const paint = (tone, x, y, width, height) => {
+      ctx.fillStyle = tone;
+      ctx.fillRect(x * unit, y * unit, width * unit, height * unit);
+    };
+    const outline = colors.ink;
+    const shell = colors[2];
+    const shade = colors[4];
+
+    // Antenna and the two offset signal marks.
+    paint(outline, 16, 5, 5, 5);
+    paint(shell, 17, 6, 3, 3);
+    paint(outline, 18, 10, 1, 4);
+    for (let i = 0; i < 3; i++) {
+      paint(outline, 27 + i, 3 - i, 1, 2);
+      paint(outline, 30 + i, 5 - i, 2, 1);
+    }
+
+    // Legs, arms, and a shaded torso behind the helmet.
+    for (const x of [12, 21]) {
+      paint(outline, x, 34, 4, 6);
+      paint(shade, x + 1, 35, 2, 4);
+    }
+    paint(outline, 11, 39, 5, 2);
+    paint(outline, 21, 39, 5, 2);
+    paint(outline, 9, 31, 4, 5);
+    paint(outline, 24, 31, 4, 5);
+    paint(shade, 10, 32, 2, 3);
+    paint(shade, 25, 32, 2, 3);
+    paint(outline, 12, 28, 13, 9);
+    paint(shade, 13, 29, 11, 2);
+    paint(shell, 13, 31, 11, 5);
+    paint(colors.eyes, 15, 32, 8, 3);
+
+    // Stepped silhouette, bezel, and a dark visor in both themes.
+    paint(outline, 9, 13, 20, 16);
+    paint(outline, 7, 15, 24, 12);
+    paint(outline, 5, 18, 27, 6);
+    paint(shade, 6, 18, 3, 6);
+    paint(shell, 9, 15, 19, 12);
+    paint(shell, 11, 14, 16, 14);
+    paint(colors.visor, 11, 17, 16, 8);
+    paint(colors.visor, 12, 16, 14, 10);
+    for (const x of [14, 22]) {
+      paint(colors.eyes, x + look, 19 + Number(blink), 1, blink ? 1 : 4);
+    }
+    for (const x of [0, 5, 28, 33]) paint(outline, x, 40, 4, 1);
   }
 
   function scheduleBlink() {
