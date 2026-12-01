@@ -1,7 +1,275 @@
-const shapes={robot:['....11....','....22....','..111111..','.12222221.','1221221221','1221221221','1222222221','1221112221','.12222221.','..11..11..'],computer:['1111111111','1222222221','1233333321','1234334321','1233333321','1222222221','1111111111','....11....','..111111..','..........'],database:['..111111..','.12222221.','1222222221','1111111111','1222222221','1222222221','1111111111','1222222221','.12222221.','..111111..'],cloud:['..........','....111...','...12221..','.1112221..','122222221.','1222222221','.11111111.','..........','..........','..........'],folder:['..........','1111......','122211111.','1222222221','1222222221','1222222221','1222222221','1111111111','..........','..........'],chart:['..........','1.........','1......44.','1......44.','1...22.44.','1...22.44.','1.33.2244.','1.33.2244.','1111111111','..........'],bolt:['.....111..','....1221..','...1221...','..1221....','.12221111.','..1111221.','....1221..','...1221...','..1221....','..111.....'],ghost:['...1111...','..122221..','.12222221.','1221221221','1221221221','1222222221','1222222221','1222222221','111.11.111','..........'],heart:['..........','.111..111.','1222112221','1222222221','1222222221','.12222221.','..122221..','...1221...','....11....','..........'],game:['..........','..111111..','.12222221.','1221224221','1211122421','1221222221','1222222221','111....111','..........','..........'],card:['..........','1111111111','1222222221','1233224421','1233222221','1222224421','1222222221','1111111111','..........','..........'],vote:['....111...','...12221..','..12221...','1111111111','1222222221','1211111121','1222222221','1222222221','1222222221','1111111111'],check:['..........','..111111..','.12222221.','1222222221','1222221421','1242214421','1224142221','1222422221','.12222221.','..111111..'],disk:['1111111111','1233333221','1233313221','1233333221','1222222221','1211111121','1233333321','1233333321','1233333321','1111111111']};
-export function palette(){return document.documentElement.dataset.theme==='dark'?{1:'#c0d0b9',2:'#53783c',3:'#253e2b',4:'#e8b664',bg:'#1b231a',line:'#2b3529',ink:'#e4e9dc',accent:'#a4cc80'}:{1:'#243924',2:'#a5ce7e',3:'#e6edd7',4:'#e8a34f',bg:'#f0f0e5',line:'#dedfd5',ink:'#20231f',accent:'#426a32'}}
-export function sprite(ctx,name,x,y,size=5,opt={}){const p=palette(),shape=shapes[name]||shapes.robot;x=Math.round(x/size)*size;y=Math.round(y/size)*size;shape.forEach((row,j)=>[...row].forEach((v,i)=>{if(v!=='.'){ctx.fillStyle=p[v];ctx.fillRect(x+i*size,y+j*size,size,size)}}));if(name==='robot'||name==='ghost'){const ey=name==='robot'?4:3;const dx=opt.look||0;ctx.fillStyle=p[2];for(const k of [3,6]){ctx.fillRect(x+k*size,y+ey*size,size,size*2);ctx.fillStyle=p[1];ctx.fillRect(x+(k+dx*.38)*size,y+ey*size,size*(opt.blink?1:.75),size*(opt.blink?.25:1.75));ctx.fillStyle=p[2]}if(opt.happy){ctx.fillStyle=p[4];ctx.fillRect(x+4*size,y+7*size,2*size,size)}}}
-export function grid(ctx,w,h,step=16){const p=palette();ctx.fillStyle=p.bg;ctx.fillRect(0,0,w,h);ctx.strokeStyle=p.line;ctx.lineWidth=1;ctx.beginPath();for(let x=.5;x<w;x+=step){ctx.moveTo(x,0);ctx.lineTo(x,h)}for(let y=.5;y<h;y+=step){ctx.moveTo(0,y);ctx.lineTo(w,y)}ctx.stroke()}
-export function art(c,name){let ctx=c.getContext('2d');const w=c.width,h=c.height,p=palette();grid(ctx,w,h,16);ctx.strokeStyle=p.accent;ctx.setLineDash([4,5]);ctx.strokeRect(w*.18,h*.16,w*.64,h*.67);ctx.setLineDash([]);sprite(ctx,name,w/2-50,h/2-50,10);sprite(ctx,name==='game'?'chart':name==='card'?'check':'database',w*.73,h*.57,4);sprite(ctx,'bolt',w*.17,h*.21,3)}
-export function startWorld(c,signal,reduced){const ctx=c.getContext('2d');let frame=0,paused=reduced,mouse={x:-1000,y:-1000},bursts=[],last=0,raf=0;const actors=[['cloud',55,48,5],['folder',170,38,5],['ghost',350,50,5],['robot',192,140,10],['database',345,194,7],['computer',49,208,7],['chart',210,295,5],['disk',62,116,4],['heart',380,114,3],['bolt',295,89,4],['game',365,304,4]];function render(now=0){const p=palette();grid(ctx,c.width,c.height,16);ctx.fillStyle=p.accent;ctx.font='10px monospace';ctx.fillText('INPUT',49,30);ctx.fillText('PROCESS',192,125);ctx.fillText('OUTPUT',345,180);ctx.strokeStyle=p.accent;ctx.setLineDash([4,6]);ctx.beginPath();ctx.moveTo(119,242);ctx.lineTo(192,190);ctx.moveTo(292,190);ctx.lineTo(345,225);ctx.moveTo(240,240);ctx.lineTo(240,295);ctx.stroke();ctx.setLineDash([]);for(let i=0;i<5;i++){let x=120+((frame*.8+i*26)%220);let y=186+Math.sin(i*1.6)*8;ctx.fillStyle=i%2?p.accent:p[4];ctx.fillRect(Math.floor(x/4)*4,y,6,6)}for(let i=0;i<actors.length;i++){let [name,x,y,s]=actors[i];let d=Math.hypot(mouse.x-x-s*5,mouse.y-y-s*5);let float=paused?0:Math.round(Math.sin(frame*.025+i)*1.2)*s;let jump=d<75&&!paused?-s:0;sprite(ctx,name,x,y+float+jump,s,{look:Math.sign(mouse.x-x-s*5),blink:!paused&&(frame+i*37)%175<7,happy:d<100});if(d<85){ctx.strokeStyle=p.accent;ctx.strokeRect(x-4,y+float+jump-4,s*10+8,s*10+8)}}for(let b of bursts){for(let i=0;i<8;i++){let a=i*Math.PI/4;ctx.globalAlpha=Math.max(0,1-b.age/25);ctx.fillStyle=p.accent;ctx.fillRect(Math.round((b.x+Math.cos(a)*b.age*2)/4)*4,Math.round((b.y+Math.sin(a)*b.age*2)/4)*4,4,4)}b.age++}ctx.globalAlpha=1;bursts=bursts.filter(b=>b.age<25);if(!paused&&now-last>20){frame++;last=now}}function loop(now){render(now);if(!paused&&!document.hidden)raf=requestAnimationFrame(loop);else raf=0}function restart(){if(!raf&&!paused&&!document.hidden)raf=requestAnimationFrame(loop);else if(paused)render()}function pos(e){const r=c.getBoundingClientRect();mouse={x:(e.clientX-r.left)*c.width/r.width,y:(e.clientY-r.top)*c.height/r.height}}c.addEventListener('pointermove',e=>{pos(e);if(paused)render()});c.addEventListener('pointerleave',()=>{mouse={x:-1000,y:-1000};if(paused)render()});c.addEventListener('click',e=>{if(paused)return;pos(e);bursts.push({...mouse,age:0});signal.textContent='SYS: PING';setTimeout(()=>signal.textContent='SYS: OK',700)});document.addEventListener('visibilitychange',restart);render();restart();return{toggle(){paused=!paused;if(paused&&raf){cancelAnimationFrame(raf);raf=0}restart();return paused},redraw:render,isPaused:()=>paused}}
-export function startGrid(c,reduced){const ctx=c.getContext('2d'),cells=new Map();let w=0,h=0,raf=0,last=0;const step=24;function resize(){const d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;ctx.setTransform(d,0,0,d,0,0);cells.clear()}resize();addEventListener('resize',resize,{passive:true});function draw(t){const dt=Math.min(50,t-last||16);last=t;ctx.clearRect(0,0,w,h);ctx.fillStyle=palette().accent;for(const [k,v] of cells){const [x,y]=k.split(',').map(Number);ctx.globalAlpha=v*.21;ctx.fillRect(x*step+1,y*step+1,step-1,step-1);let n=v*Math.pow(.92,dt/16);if(n<.015)cells.delete(k);else cells.set(k,n)}ctx.globalAlpha=1;if(cells.size)raf=requestAnimationFrame(draw);else raf=0}function emit(e,click=false){if(reduced)return;const x=e.clientX,y=e.clientY,r=click?4:3,cx=Math.floor(x/step),cy=Math.floor(y/step);for(let i=-r;i<=r;i++)for(let j=-r;j<=r;j++){const v=1-Math.hypot(i,j)/(r+.3);if(v>0)cells.set(`${cx+i},${cy+j}`,v)}if(!raf){last=performance.now();raf=requestAnimationFrame(draw)}}addEventListener('pointermove',emitMove,{passive:true});function emitMove(e){if(e.pointerType==='mouse')emit(e)}addEventListener('pointerdown',e=>{if(!e.target.closest('button,a'))emit(e,true)},{passive:true})}
+const shapes = {
+  robot: ['....11....','....22....','..111111..','.12222221.','1221221221','1221221221','1222222221','1221112221','.12222221.','..11..11..'],
+  computer: ['1111111111','1222222221','1233333321','1234334321','1233333321','1222222221','1111111111','....11....','..111111..','..........'],
+  database: ['..111111..','.12222221.','1222222221','1111111111','1222222221','1222222221','1111111111','1222222221','.12222221.','..111111..'],
+  cloud: ['..........','....111...','...12221..','.1112221..','122222221.','1222222221','.11111111.','..........','..........','..........'],
+  folder: ['..........','1111......','122211111.','1222222221','1222222221','1222222221','1222222221','1111111111','..........','..........'],
+  chart: ['..........','1.........','1......44.','1......44.','1...22.44.','1...22.44.','1.33.2244.','1.33.2244.','1111111111','..........'],
+  bolt: ['.....111..','....1221..','...1221...','..1221....','.12221111.','..1111221.','....1221..','...1221...','..1221....','..111.....'],
+  ghost: ['...1111...','..122221..','.12222221.','1221221221','1221221221','1222222221','1222222221','1222222221','111.11.111','..........'],
+  heart: ['..........','.111..111.','1222112221','1222222221','1222222221','.12222221.','..122221..','...1221...','....11....','..........'],
+  game: ['..........','..111111..','.12222221.','1221224221','1211122421','1221222221','1222222221','111....111','..........','..........'],
+  card: ['..........','1111111111','1222222221','1233224421','1233222221','1222224421','1222222221','1111111111','..........','..........'],
+  vote: ['....111...','...12221..','..12221...','1111111111','1222222221','1211111121','1222222221','1222222221','1222222221','1111111111'],
+  check: ['..........','..111111..','.12222221.','1222222221','1222221421','1242214421','1224142221','1222422221','.12222221.','..111111..'],
+  disk: ['1111111111','1233333221','1233313221','1233333221','1222222221','1211111121','1233333321','1233333321','1233333321','1111111111'],
+  source: ['.111111...','.1222221..','.12222221.','.12211111.','.12222221.','.12111121.','.12222221.','.12111121.','.12222221.','.11111111.'],
+  gear: ['....11....','..1.11.1..','.11111111.','..112211..','1112..2111','1112..2111','..112211..','.11111111.','..1.11.1..','....11....'],
+  briefcase: ['...1111...','...1221...','1111111111','1222222221','1222222221','1111111111','1222112221','1222222221','1222222221','1111111111'],
+  chip: ['..1.11.1..','..111111..','1112222111','.12222221.','1122222211','1122222211','.12222221.','1112222111','..111111..','..1.11.1..'],
+  cap: ['..........','....11....','..111111..','1111111111','.11111111.','..1111111.','..1222211.','..1111111.','........1.','..........'],
+  mail: ['..........','1111111111','1212222121','1221221221','1222112221','1222222221','1222222221','1222222221','1111111111','..........']
+};
+
+let colors;
+
+export function readPalette() {
+  const tokens = getComputedStyle(document.documentElement);
+  const get = name => tokens.getPropertyValue(name).trim();
+  colors = {
+    1: get('--ink'),
+    2: get('--pixel-fill'),
+    3: get('--bg'),
+    4: get('--pixel-shade'),
+    bg: get('--quiet'),
+    line: get('--grid'),
+    ink: get('--ink')
+  };
+}
+
+export function sprite(ctx, name, x, y, size, { look = 0, blink = false, happy = false } = {}) {
+  const shape = shapes[name] || shapes.robot;
+  x = Math.round(x);
+  y = Math.round(y);
+  shape.forEach((row, j) => [...row].forEach((value, i) => {
+    if (value === '.') return;
+    ctx.fillStyle = colors[value];
+    ctx.fillRect(x + i * size, y + j * size, size, size);
+  }));
+
+  if (name === 'robot' || name === 'ghost') {
+    const eyeY = y + (name === 'robot' ? 4 : 3) * size;
+    for (const column of [3, 6]) {
+      const eyeX = x + column * size;
+      ctx.fillStyle = colors[2];
+      ctx.fillRect(eyeX - Math.floor(size / 2), eyeY, size * 2, size * 2);
+      ctx.fillStyle = colors[1];
+      ctx.fillRect(eyeX + Math.round(look * size / 2), eyeY, Math.max(1, Math.round(size * .65)), blink ? Math.max(1, Math.round(size / 4)) : size * 2);
+    }
+    if (happy) {
+      ctx.fillStyle = colors[4];
+      ctx.fillRect(x + 4 * size, y + 7 * size, 2 * size, size);
+    }
+  }
+}
+
+export function grid(ctx, width, height, step = 16, transparent = false) {
+  ctx.clearRect(0, 0, width, height);
+  if (!transparent) {
+    ctx.fillStyle = colors.bg;
+    ctx.fillRect(0, 0, width, height);
+  }
+  ctx.strokeStyle = colors.line;
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let x = .5; x < width; x += step) {
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, height);
+  }
+  for (let y = .5; y < height; y += step) {
+    ctx.moveTo(0, y);
+    ctx.lineTo(width, y);
+  }
+  ctx.stroke();
+}
+
+export function startMascot(canvas, preference) {
+  const ctx = canvas.getContext('2d');
+  let look = 0;
+  let blink = false;
+  let timer;
+
+  function redraw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = colors.ink;
+    for (let x = 14; x < 145; x += 16) ctx.fillRect(x, 149, 9, 3);
+    sprite(ctx, 'robot', 20, 29, 12, { look, blink });
+  }
+
+  function scheduleBlink() {
+    clearTimeout(timer);
+    blink = false;
+    redraw();
+    if (preference.matches || document.hidden) return;
+    timer = setTimeout(() => {
+      blink = true;
+      redraw();
+      timer = setTimeout(scheduleBlink, 130);
+    }, 5100);
+  }
+
+  canvas.addEventListener('pointermove', event => {
+    if (preference.matches || event.pointerType !== 'mouse') return;
+    const rect = canvas.getBoundingClientRect();
+    const relative = event.clientX - rect.left - rect.width / 2;
+    const next = Math.abs(relative) < 10 ? 0 : Math.sign(relative);
+    if (next !== look) {
+      look = next;
+      redraw();
+    }
+  });
+  canvas.addEventListener('pointerleave', () => {
+    look = 0;
+    redraw();
+  });
+  preference.addEventListener('change', () => {
+    look = 0;
+    scheduleBlink();
+  });
+  document.addEventListener('visibilitychange', scheduleBlink);
+  return { redraw, start: scheduleBlink };
+}
+
+const actors = [
+  ['cloud', 55, 48, 5], ['folder', 170, 38, 5], ['ghost', 350, 50, 5], ['robot', 192, 140, 10],
+  ['database', 345, 194, 7], ['computer', 49, 208, 7], ['chart', 210, 295, 5], ['disk', 62, 116, 4],
+  ['heart', 380, 114, 3], ['bolt', 295, 89, 4], ['game', 365, 304, 4]
+];
+
+export function startWorld(canvas, signal, preference) {
+  const ctx = canvas.getContext('2d');
+  let active = false;
+  let paused = preference.matches;
+  let mouse = null;
+  let bursts = [];
+  let frame = 0;
+  let last = 0;
+  let raf = 0;
+  let pingTimer = 0;
+  let labels = ['INPUT', 'PROCESS', 'OUTPUT'];
+
+  function redraw() {
+    grid(ctx, canvas.width, canvas.height);
+    ctx.fillStyle = colors.ink;
+    ctx.font = '12px monospace';
+    ctx.fillText(labels[0], 49, 30);
+    ctx.fillText(labels[1], 192, 125);
+    ctx.fillText(labels[2], 345, 180);
+    ctx.strokeStyle = colors.ink;
+    ctx.setLineDash([4, 6]);
+    ctx.beginPath();
+    ctx.moveTo(119, 242);
+    ctx.lineTo(192, 190);
+    ctx.moveTo(292, 190);
+    ctx.lineTo(345, 225);
+    ctx.moveTo(240, 240);
+    ctx.lineTo(240, 295);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    for (let i = 0; i < 5; i++) {
+      const x = 120 + ((frame * .8 + i * 26) % 220);
+      ctx.fillStyle = i % 2 ? colors.ink : colors[4];
+      ctx.fillRect(Math.floor(x / 4) * 4, 184 + Math.round(Math.sin(i * 1.6) * 8), 6, 6);
+    }
+
+    actors.forEach(([name, x, y, size], i) => {
+      const dx = mouse ? mouse.x - x - size * 5 : 0;
+      const distance = mouse ? Math.hypot(dx, mouse.y - y - size * 5) : Infinity;
+      const offset = paused ? 0 : Math.round(Math.sin(frame * .025 + i) * 1.2) * size;
+      const jump = distance < 75 && !paused ? size : 0;
+      const top = y + offset - jump;
+      sprite(ctx, name, x, top, size, {
+        look: Math.sign(dx),
+        blink: !paused && (Math.floor(frame) + i * 37) % 175 < 7,
+        happy: distance < 100
+      });
+      if (distance < 85) ctx.strokeRect(x - 4, top - 4, size * 10 + 8, size * 10 + 8);
+    });
+
+    ctx.fillStyle = colors.ink;
+    for (const burst of bursts) {
+      ctx.globalAlpha = Math.max(0, 1 - burst.age / 25);
+      for (let i = 0; i < 8; i++) {
+        const angle = i * Math.PI / 4;
+        const x = burst.x + Math.cos(angle) * burst.age * 2;
+        const y = burst.y + Math.sin(angle) * burst.age * 2;
+        ctx.fillRect(Math.round(x / 4) * 4, Math.round(y / 4) * 4, 4, 4);
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function loop(now) {
+    const elapsed = last ? Math.min((now - last) / 20, 2) : 0;
+    last = now;
+    frame += elapsed;
+    bursts.forEach(burst => { burst.age += elapsed; });
+    bursts = bursts.filter(burst => burst.age < 25);
+    redraw();
+    raf = requestAnimationFrame(loop);
+  }
+
+  function sync() {
+    if (active && !paused && !document.hidden) {
+      if (!raf) raf = requestAnimationFrame(loop);
+    } else {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      last = 0;
+    }
+    if (active) redraw();
+  }
+
+  function pointer(event) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: (event.clientX - rect.left) * canvas.width / rect.width,
+      y: (event.clientY - rect.top) * canvas.height / rect.height
+    };
+  }
+
+  function ping(position = { x: 242, y: 190 }) {
+    if (paused || !active) return;
+    bursts.push({ ...position, age: 0 });
+    signal.textContent = 'SYS: PING';
+    clearTimeout(pingTimer);
+    pingTimer = setTimeout(() => { signal.textContent = 'SYS: OK'; }, 700);
+  }
+
+  canvas.addEventListener('pointermove', event => {
+    if (!paused) mouse = pointer(event);
+  });
+  canvas.addEventListener('pointerleave', () => { mouse = null; });
+  canvas.addEventListener('click', event => ping(pointer(event)));
+  preference.addEventListener('change', () => {
+    paused = preference.matches;
+    mouse = null;
+    bursts = [];
+    sync();
+  });
+  document.addEventListener('visibilitychange', sync);
+
+  return {
+    isPaused: () => paused,
+    setVisible(visible) {
+      active = visible;
+      if (!active) {
+        mouse = null;
+        bursts = [];
+        clearTimeout(pingTimer);
+        signal.textContent = 'SYS: OK';
+      }
+      sync();
+    },
+    toggle() {
+      paused = !paused;
+      mouse = null;
+      bursts = [];
+      sync();
+    },
+    setLabels(values) { labels = values; },
+    ping,
+    redraw
+  };
+}

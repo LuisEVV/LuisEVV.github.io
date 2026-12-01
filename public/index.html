@@ -1,133 +1,146 @@
 <!doctype html>
 <html lang="en" data-theme="light">
-
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description"
-        content="Luis Vásquez — Data Engineer. Enterprise ETL, data integration, analytics and machine learning.">
+    <meta name="description" content="Luis Vásquez — Data Engineer. Enterprise ETL, data integration, analytics and machine learning.">
     <meta property="og:title" content="Luis Vásquez — Data Engineer">
-    <meta property="og:description"
-        content="Engineering data into value. Selected work, experience and technical skills.">
+    <meta property="og:description" content="Engineering data into value. Selected work, experience and technical skills.">
     <meta property="og:type" content="website">
-    <meta name="theme-color" content="#F7F6EF">
+    <meta name="theme-color" content="#ffffff">
     <title>Luis Emilio Vásquez Vera — Data Engineer</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/style.css">
-    <script>try { document.documentElement.dataset.theme = localStorage.getItem('lv-theme') || 'light' } catch (e) { }</script>
+    <script>
+        try {
+            if (localStorage.getItem('lv-theme') === 'dark') document.documentElement.dataset.theme = 'dark'
+        } catch {}
+    </script>
 </head>
-
 <body>
-    <a class="skip" href="#main" data-i="skip">Skip to content</a><canvas id="grid" aria-hidden="true"></canvas>
+    <a class="skip" href="#main" data-i="skip">Skip to content</a>
     <header class="header">
-        <div class="nav shell"><a class="brand" href="#top" aria-label="Luis EVV, home"><span
-                    class="brand-mark">▦</span> LUIS.EVV<span class="accent">_</span></a>
-            <nav aria-label="Main navigation"><a href="#about" data-i="navAbout">About</a><a href="#work"
-                    data-i="navWork">Projects</a><a href="#experience" data-i="navExp">Experience</a><a href="#contact"
-                    data-i="navContact">Contact</a></nav>
-            <div class="controls"><button id="language" type="button" aria-label="Cambiar a español">ES</button><button
-                    id="theme" type="button" aria-label="Switch theme" aria-pressed="false">◐</button></div>
+        <div class="nav shell">
+            <a class="brand" href="#about"><span class="brand-mark" aria-hidden="true"></span>LUIS.EVV_</a>
+            <nav id="navigation" aria-label="Main navigation">
+                <a href="#about" data-i="navAbout" aria-current="location">About</a>
+                <a href="#experience" data-i="navExp">Experience</a>
+                <a href="#work" data-i="navWork">Projects</a>
+                <a href="#toolbox" data-i="navSkills">Skills</a>
+                <a href="#education" data-i="navEducation">Education</a>
+                <a href="#contact" data-i="navContact">Contact</a>
+            </nav>
+            <div class="controls">
+                <button id="language" type="button" aria-label="Cambiar a español">
+                    <span lang="es">ES</span><span aria-hidden="true">/</span><span lang="en" class="selected">EN</span>
+                </button>
+                <button id="theme" type="button" aria-label="Switch theme" aria-pressed="false"></button>
+                <button id="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu" hidden>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
         </div>
     </header>
-    <main id="main">
-        <section id="top" class="hero shell">
+    <main id="main" tabindex="-1" class="shell">
+        <section id="about" class="hero" aria-labelledby="name"><span id="top" aria-hidden="true"></span>
             <div class="hero-copy">
-                <div class="eyebrow"><span class="status-dot"></span><span data-i="heroKicker">DATA ENGINEER /
-                        SPAIN</span></div>
                 <p class="hello" data-i="hello">HELLO, WORLD_</p>
-                <h1>Luis Emilio<br>Vásquez Vera<span class="accent">.</span></h1>
-                <p class="role">Data Engineer<span class="cursor">_</span></p>
-                <p class="hero-desc" data-i="heroDesc">Engineering data into value. Computer Engineer & MSc in Big Data,
-                    building reliable data pipelines, analytics and machine learning solutions.</p>
-                <div class="actions"><a class="btn primary" href="#work" data-i="explore">Explore my work ↘</a><a
-                        class="btn" href="cv/cv-es.pdf" download data-i="cv">Download CV (ES) ↓</a></div>
+                <h1 id="name">Luis Emilio<br>Vásquez Vera.</h1>
+                <p class="role">Data Engineer</p>
+                <p class="hero-desc" data-i="heroDesc">Computer Engineer building reliable data pipelines, analytics and machine learning solutions.</p>
+                <p class="hero-meta" data-i="heroMeta">Málaga, Spain · MSc in Big Data</p>
+                <div class="actions">
+                    <a class="btn primary" href="cv/cv-en.pdf" download>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+                        <span data-i="cv">Download CV</span>
+                    </a>
+                    <a class="btn" href="#work" data-i="explore">View projects</a>
+                </div>
+                <div class="socials">
+                    <a href="https://github.com/LuisEVV" target="_blank" rel="noopener">GitHub</a>
+                    <a href="https://www.linkedin.com/in/luis-emilio-vasquez-vera/" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="mailto:emiliovasver.dev@gmail.com">emiliovasver.dev@gmail.com</a>
+                </div>
+                <details class="profile disclosure">
+                    <summary><span id="profile-summary">More about me</span><span class="chevron" aria-hidden="true"></span></summary>
+                    <div id="profile-copy"></div>
+                </details>
             </div>
-            <div class="playground">
-                <div class="play-top mono"><span><b class="accent">■</b> DATA PLAYGROUND</span><button id="motion"
-                        aria-pressed="false" data-i="pause">Pause</button></div><canvas id="world" width="480"
-                    height="384" role="img"
-                    aria-label="Animated pixel art robot, database and computer exchanging data"></canvas>
-                <div class="play-bottom mono"><span data-i="interact">MOVE YOUR CURSOR / CLICK TO INTERACT</span><span
-                        id="signal">SYS: OK</span></div>
-            </div>
-            <div class="hero-foot mono"><span>37° N / 4° W · MÁLAGA</span><a href="#about" data-i="scroll">SCROLL TO
-                    EXPLORE ↓</a><span>01 — 06</span></div>
+            <figure class="hero-figure" aria-label="Data pipeline">
+                <canvas id="mascot" width="160" height="160" aria-hidden="true"></canvas>
+                <ol class="diagram">
+                    <li><canvas width="50" height="50" data-icon="source" aria-hidden="true"></canvas><span data-i="source">Source</span><span class="flow-arrow" aria-hidden="true">→</span></li>
+                    <li><canvas width="50" height="50" data-icon="gear" aria-hidden="true"></canvas><span data-i="transform">Transform</span><span class="flow-arrow" aria-hidden="true">→</span></li>
+                    <li><canvas width="50" height="50" data-icon="database" aria-hidden="true"></canvas><span data-i="database">Database</span></li>
+                </ol>
+            </figure>
         </section>
-        <section id="about" class="section shell">
-            <div class="section-head"><span class="index">01 / <span data-i="aboutLabel">ABOUT ME</span></span><span
-                    class="mono muted">[ PROFILE.TXT ]</span></div>
-            <div class="about-layout">
-                <h2 data-i="aboutTitle">Curiosity meets<br>engineering.</h2>
-                <div class="body-copy">
-                    <p data-i="aboutCopy">I work at the intersection of data engineering, analytics and software
-                        development. My experience includes enterprise ETL, financial data integration, automation and
-                        applied machine learning.</p>
-                    <p data-i="aboutCopy2">I enjoy turning heterogeneous data into structured, usable information, and
-                        building tools that make that information accessible.</p>
-                    <div class="facts"><span><b>01+</b><small data-i="years">Year in data
-                                engineering</small></span><span><b>AZ-900</b><small data-i="cert">Microsoft
-                                certified</small></span><span><b>MSc</b><small>Big Data</small></span></div>
+        <ul class="highlights">
+            <li><canvas width="30" height="30" data-icon="briefcase" aria-hidden="true"></canvas><a href="#experience" data-i="eyFact">1 year at EY</a></li>
+            <li><canvas width="30" height="30" data-icon="chart" aria-hidden="true"></canvas><a href="#work" id="steam-stat"></a></li>
+            <li><canvas width="30" height="30" data-icon="chip" aria-hidden="true"></canvas><a href="#credentials" data-i="certFact">Microsoft Azure Fundamentals · AZ-900</a></li>
+        </ul>
+        <section id="experience" class="section" aria-labelledby="experience-title">
+            <h2 id="experience-title" data-i="navExp">Experience</h2>
+            <div id="jobs"></div>
+        </section>
+        <section id="work" class="section" aria-labelledby="work-title">
+            <h2 id="work-title" data-i="workTitle">Selected work</h2>
+            <div id="projects"></div>
+        </section>
+        <section id="toolbox" class="section" aria-labelledby="skills-title">
+            <h2 id="skills-title" data-i="skillsTitle">Technical stack</h2>
+            <div id="tools"></div>
+        </section>
+        <section id="education" class="section" aria-labelledby="education-title">
+            <h2 id="education-title" data-i="education">Education &amp; credentials</h2>
+            <div id="degrees"></div>
+        </section>
+        <section id="pipeline" class="section demo" aria-labelledby="demo-title">
+            <h2 id="demo-title">Data Playground</h2>
+            <details id="playground" class="disclosure">
+                <summary><span data-i="play">Open ETL demo</span><span class="chevron" aria-hidden="true"></span></summary>
+                <div class="demo-body">
+                    <p data-i="pipelineCopy">Run the pipeline to watch data move through extraction, transformation, validation, loading and visualization.</p>
+                    <div class="demo-layout">
+                        <div>
+                            <ol id="stages" class="stages"></ol>
+                            <div class="pipeline-footer">
+                                <button id="run" type="button" class="btn primary" data-i="run">Run pipeline</button>
+                                <span id="pipeline-status" role="status" class="mono">Ready</span>
+                            </div>
+                        </div>
+                        <div class="world">
+                            <div class="play-controls">
+                                <button id="motion" type="button" class="btn" aria-pressed="false" data-i="pause">Pause animation</button>
+                                <button id="ping" type="button" class="btn" data-i="ping">Ping sprites</button>
+                            </div>
+                            <canvas id="world" width="480" height="384" role="img"></canvas>
+                            <div class="world-caption mono"><span data-i="interact">Move your cursor or click to interact</span><span id="signal" role="status">SYS: OK</span></div>
+                        </div>
+                    </div>
+                </div>
+            </details>
+        </section>
+        <section id="contact" class="section contact" aria-labelledby="contact-title">
+            <canvas width="50" height="50" data-icon="mail" aria-hidden="true"></canvas>
+            <div>
+                <h2 id="contact-title" data-i="contactTitle">Let’s build something with data.</h2>
+                <p data-i="contactCopy">Let’s talk about data engineering, interesting projects and new opportunities.</p>
+                <div class="socials">
+                    <a href="mailto:emiliovasver.dev@gmail.com">emiliovasver.dev@gmail.com</a>
+                    <a href="https://github.com/LuisEVV" target="_blank" rel="noopener">GitHub</a>
+                    <a href="https://www.linkedin.com/in/luis-emilio-vasquez-vera/" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="cv/cv-en.pdf" download data-i="cv">Download CV</a>
                 </div>
             </div>
-        </section>
-        <section id="work" class="section shell">
-            <div class="section-head"><span class="index">02 / <span data-i="workLabel">SELECTED WORK</span></span><span
-                    class="mono muted">[ 03 PROJECTS ]</span></div>
-            <h2 data-i="workTitle">Things I've built<span class="accent">.</span></h2>
-            <div id="projects" class="projects"></div>
-        </section>
-        <section id="experience" class="section shell">
-            <div class="section-head"><span class="index">03 / <span data-i="expLabel">EXPERIENCE</span></span><span
-                    class="mono muted">[ 2025 — 2026 ]</span></div>
-            <h2 data-i="expTitle">Learning by doing<span class="accent">.</span></h2>
-            <div id="jobs" class="jobs"></div>
-        </section>
-        <section id="pipeline" class="section shell">
-            <div class="section-head"><span class="index">04 / <span data-i="pipelineLabel">DATA IN
-                        MOTION</span></span><span class="mono muted">[ INTERACTIVE DEMO ]</span></div>
-            <div class="pipeline-intro">
-                <h2 data-i="pipelineTitle">From raw to ready.</h2>
-                <p data-i="pipelineCopy">A little visual metaphor for ETL: extract, transform, validate and load. Run
-                    the pipeline to watch the data move.</p>
-            </div>
-            <div class="pipeline">
-                <div id="stages" class="stages"></div>
-                <div class="pipeline-footer"><span id="pipeline-status" role="status" class="mono">READY /
-                        0</span><button id="run" class="btn primary" data-i="run">Run pipeline ▶</button></div>
-            </div>
-        </section>
-        <section id="toolbox" class="section shell">
-            <div class="section-head"><span class="index">05 / <span data-i="toolLabel">MY TOOLBOX</span></span><span
-                    class="mono muted">[ STACK.JSON ]</span></div>
-            <h2 data-i="toolTitle">Tools of the trade<span class="accent">.</span></h2>
-            <div id="tools" class="tools"></div>
-            <div class="education">
-                <div><span class="index" data-i="eduLabel">LEARNING JOURNEY</span>
-                    <h3 data-i="education">Education & credentials</h3>
-                </div>
-                <div id="degrees"></div>
-            </div>
-        </section>
-        <section id="contact" class="section shell contact">
-            <div class="section-head"><span class="index">06 / <span data-i="contactLabel">LET'S
-                        CONNECT</span></span><span class="mono muted">[ EOF ]</span></div>
-            <div class="contact-main">
-                <div>
-                    <h2 data-i="contactTitle">Good data.<br>Better decisions<span class="accent">.</span></h2>
-                    <p data-i="contactCopy">Let's talk about data engineering, interesting projects and new
-                        opportunities.</p><a class="email"
-                        href="mailto:emiliovasver.dev@gmail.com">emiliovasver.dev@gmail.com ↗</a>
-                </div><canvas id="bye" width="144" height="144" role="img"
-                    aria-label="Pixel art smiling robot"></canvas>
-            </div>
-            <div class="actions"><a class="btn primary" href="https://github.com/LuisEVV" target="_blank"
-                    rel="noopener">GitHub ↗</a><a class="btn" href="cv/cv-es.pdf" download data-i="cv">Download CV (ES)
-                    ↓</a><a class="btn" href="#top" data-i="back">Back to top ↑</a></div>
+            <a class="btn primary" href="mailto:emiliovasver.dev@gmail.com" data-i="contactMe">Contact me</a>
         </section>
     </main>
-    <footer class="shell footer mono"><span>© <span id="year">2026</span> LUIS.EVV</span><span data-i="footer">BUILT
-            WITH CURIOSITY / NO DATA WAS HARMED.</span></footer>
+    <footer class="shell footer">
+        <span>© <span id="year">2026</span> LUIS.EVV_</span>
+        <a href="#about" data-i="back">Back to top</a>
+    </footer>
     <script type="module" src="assets/main.js"></script>
 </body>
-
 </html>
