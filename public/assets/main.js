@@ -224,7 +224,13 @@ function renderProjects(i, labels, stat) {
         </div>
         <div class="project-copy">
           <p>${escape(project.desc[i])}</p>
-          ${featured ? `<span class="project-stat">${stat}</span>${tags(meta.previewTags)}` : ''}
+          ${featured ? `
+            <span class="project-stat">${stat}</span>
+            <div class="project-architecture">
+              <h4>${i ? 'Arquitectura del sistema' : 'System architecture'}</h4>
+              <p>${escape(meta.architecture[i])}</p>
+            </div>
+            ${tags(meta.previewTags)}` : ''}
         </div>
         <details class="project-details" data-key="${project.art}">
           <summary aria-label="${labels.projectDetails} · ${escape(project.name)}">${labels.projectDetails}${chevron}</summary>

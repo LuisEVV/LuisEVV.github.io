@@ -87,6 +87,7 @@ svg { display: block; }
 .role { margin-top: 8px; color: var(--secondary); font-size: clamp(2rem, 3.2vw, 2.5rem); font-weight: 800; line-height: 1.09; letter-spacing: -.055em; }
 .hero-desc { max-width: 44ch; margin-top: 12px; color: var(--description-ink); font-size: clamp(1.1875rem, 1.05rem + .48vw, 1.375rem); font-weight: 500; line-height: 1.42; }
 .hero-meta { margin-top: 8px; color: var(--secondary); }
+.hero-stack { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 8px 0 0; padding: 0; list-style: none; color: var(--secondary); font: 650 .875rem/1.5 var(--mono); }
 .actions, .socials { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .actions { margin-top: 12px; }
 .btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 16px; border: 1px solid var(--ink); border-radius: 6px; background: transparent; color: var(--ink); font-size: .9375rem; font-weight: 650; text-align: center; transition: background-color .15s, color .15s; }
@@ -150,6 +151,8 @@ details[open] > summary .chevron { transform: translateY(2px) rotate(225deg); }
 .featured .project-copy { margin-top: -9px; }
 .featured .tag { background: var(--border); }
 .project-stat { display: block; margin-top: 6px; font-size: .875rem; font-weight: 700; }
+.project-architecture { margin-block: 12px; padding-inline-start: 12px; border-inline-start: 2px solid var(--rule); }
+.project-architecture h4 { margin: 0 0 4px; font-size: 1rem; }
 
 .stack-card summary { grid-template-columns: var(--rail) minmax(0, 1fr) auto auto 24px; }
 .stack-preview { display: flex; gap: 7px; color: var(--ink); }

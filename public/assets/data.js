@@ -8,7 +8,7 @@ export const copy = {
     navEducation: 'Formación',
     navContact: 'Contacto',
     hello: 'HOLA, MUNDO_',
-    heroDesc: 'Ingeniero informático especializado en pipelines de datos, analítica y machine learning.',
+    heroDesc: 'Ingeniero de datos con un máster en Big Data y experiencia profesional en ETL corporativo, integración de datos financieros de SAP, calidad de datos y machine learning aplicado.',
     heroMeta: 'Málaga, España · Máster en Big Data',
     cv: 'Descargar CV',
     explore: 'Ver proyectos',
@@ -50,6 +50,10 @@ export const steamInteractions = 414809;
 export const projectDetails = {
   game: {
     previewTags: ['Python', 'Pandas', 'Scikit-learn', 'FastAPI'],
+    architecture: [
+      'An ETL pipeline turns data from the Steam Web and Store APIs into CSV datasets. The hybrid SVD + TF-IDF model is trained offline and saved with Joblib. A FastAPI REST service loads the saved model to serve recommendations to the Streamlit interface.',
+      'Un pipeline ETL prepara los datos de las API Steam Web y Store en conjuntos de datos CSV. El modelo híbrido SVD + TF-IDF se entrena offline y se guarda con Joblib. Una API REST con FastAPI carga el modelo guardado y sirve recomendaciones a la interfaz Streamlit.'
+    ],
     tags: ['NumPy', 'SciPy', 'Streamlit'],
     detail: [
       'Data ingestion from the Steam Web and Store APIs, followed by cleaning, normalization and feature engineering. The model combines truncated SVD and TF-IDF with hybrid ranking and cold-start handling. Offline evaluation covers Precision@K, Recall@K, NDCG@K, coverage, diversity and novelty. Results are available through a FastAPI REST API and a Streamlit interface.',
