@@ -3,9 +3,6 @@
 
 **Data Engineer · ETL · Cloud · Machine Learning**
 
-Building reliable data pipelines and transforming raw data
-into meaningful, actionable information.
-
 Based in Málaga, Spain.
 
 [![Email](https://img.shields.io/badge/Email-Contact-76C7A0?style=flat-square&logo=gmail&logoColor=white)](mailto:emiliovasver.dev@gmail.com)
