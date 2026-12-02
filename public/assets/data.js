@@ -49,6 +49,7 @@ export const steamInteractions = 414809;
 
 export const projectDetails = {
   game: {
+    demoUrl: 'https://youtu.be/NCfpuJb_X3c',
     previewTags: ['Python', 'Pandas', 'Scikit-learn', 'FastAPI'],
     architecture: [
       'An ETL pipeline turns data from the Steam Web and Store APIs into CSV datasets. The hybrid SVD + TF-IDF model is trained offline and saved with Joblib. A FastAPI REST service loads the saved model to serve recommendations to the Streamlit interface.',
@@ -111,12 +112,12 @@ export const jobs = [
       [
         "Built automated ETL workflows with Alteryx and Python for financial data from SAP and heterogeneous sources.",
         "Prepared analytical cubes, data models and Power BI dashboards for data and audit teams.",
-        "Automated recurring processes and implemented data quality controls."
+        "Automated recurring processes and implemented data quality controls, including automation for the 571 audit document used to record changes, data extracts and the tools used."
       ],
       [
         "Desarrollo de flujos ETL automatizados con Alteryx y Python para datos financieros de SAP y fuentes heterogéneas.",
         "Preparación de cubos analíticos, modelos de datos y cuadros de mando Power BI para equipos de datos y auditoría.",
-        "Automatización de procesos recurrentes y controles de calidad de datos."
+        "Automatización de procesos recurrentes y controles de calidad de datos, incluida la cumplimentación del documento 571 de auditoría, que registra los cambios, las extracciones de datos y las herramientas utilizadas."
       ]
     ]
   },
@@ -179,7 +180,7 @@ export const degrees = [
   {
     name: ['MSc in Big Data Analytics and Visualization', 'Máster en Análisis y Visualización de Datos Masivos'],
     sub: ['Universidad Internacional de La Rioja (UNIR)', 'Universidad Internacional de La Rioja (UNIR)'],
-    date: ['Nov 2025 – Jul 2026', 'Nov 2025 – Jul 2026'],
+    date: ['Nov 2025 – Nov 2026', 'Nov 2025 – Nov 2026'],
     type: ['MASTER’S DEGREE', 'MÁSTER UNIVERSITARIO'],
     detail: ['Specialization in big data analytics and visualization. Master’s thesis: hybrid video game recommendation system based on Steam interaction data.', 'Especialización en análisis y visualización de datos masivos. TFM: sistema híbrido de recomendación de videojuegos basado en datos de interacción de Steam.'],
     tags: ['Big Data', 'Machine Learning', 'Python', 'Data Visualization'],

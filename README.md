@@ -221,7 +221,7 @@ Predictive Modeling · Recommendation Systems
 
 **MSc in Big Data Analytics and Visualization**  
 Universidad Internacional de La Rioja (UNIR)  
-2025 — 2026
+Nov 2025 — Nov 2026
 
 **BSc in Computer Engineering — Computing**  
 University of Málaga (UMA)  

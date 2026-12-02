@@ -231,6 +231,7 @@ function renderProjects(i, labels, stat) {
               <p>${escape(meta.architecture[i])}</p>
             </div>
             ${tags(meta.previewTags)}` : ''}
+          ${meta.demoUrl ? `<a class="repo" href="${escape(meta.demoUrl)}" target="_blank" rel="noopener">${i ? 'Ver demostración de SteamRec' : 'Watch the SteamRec demo'}</a>` : ''}
         </div>
         <details class="project-details" data-key="${project.art}">
           <summary aria-label="${labels.projectDetails} · ${escape(project.name)}">${labels.projectDetails}${chevron}</summary>
