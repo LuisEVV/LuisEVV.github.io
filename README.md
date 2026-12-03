@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # LuisEVV / Interactive Data Playground
 
 Portfolio estático bilingüe inspirado en YOYU DESIGN, con identidad original centrada en ingeniería de datos.
