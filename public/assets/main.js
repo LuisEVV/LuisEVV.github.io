@@ -1,4 +1,4 @@
-import { copy, profile, steamInteractions, projectDetails, projects, jobs, tools, degrees, stages } from './data.js';
+import { copy, profile, steamInteractions, blockchainCourse, projectDetails, projects, jobs, tools, degrees, stages } from './data.js';
 import { drawIcon, grid, readPalette, startMascot, startWorld } from './pixels.js';
 
 const $ = selector => document.querySelector(selector);
@@ -26,7 +26,7 @@ const ui = {
     projectDetails: 'Technical details', responsibilities: 'Responsibilities & contributions',
     votingProject: 'View voting project', itemCount: 'tools', academic: 'View academic project',
     certifications: 'Certifications', languages: 'Languages', spanish: 'Spanish · Native',
-    english: 'English · B2 (British Council)', course: 'University extension course in Blockchain Technologies · University of Málaga',
+    english: 'English · B2 (British Council)',
     resume: 'Resume animation', ready: 'Ready', done: 'Data ready',
     world: 'Pixel art robot, database and computer exchanging data'
   },
@@ -36,7 +36,7 @@ const ui = {
     projectDetails: 'Detalles técnicos', responsibilities: 'Responsabilidades y contribuciones',
     votingProject: 'Ver proyecto de votación', itemCount: 'herramientas', academic: 'Ver proyecto académico',
     certifications: 'Certificaciones', languages: 'Idiomas', spanish: 'Español · Nativo',
-    english: 'Inglés · B2 (British Council)', course: 'Curso de extensión universitaria en Tecnologías Blockchain · Universidad de Málaga',
+    english: 'Inglés · B2 (British Council)',
     resume: 'Reanudar animación', ready: 'Listo', done: 'Datos listos',
     world: 'Robot, base de datos y ordenador en pixel art intercambiando datos'
   }
@@ -231,7 +231,7 @@ function renderProjects(i, labels, stat) {
               <p>${escape(meta.architecture[i])}</p>
             </div>
             ${tags(meta.previewTags)}` : ''}
-          ${meta.demoUrl ? `<a class="repo" href="${escape(meta.demoUrl)}" target="_blank" rel="noopener">${i ? 'Ver demostración de SteamRec' : 'Watch the SteamRec demo'}</a>` : ''}
+          ${meta.previewLink ? `<a class="repo" href="${escape(meta.previewLink.url)}" target="_blank" rel="noopener">${escape(meta.previewLink.label[i])}</a>` : ''}
         </div>
         <details class="project-details" data-key="${project.art}">
           <summary aria-label="${labels.projectDetails} · ${escape(project.name)}">${labels.projectDetails}${chevron}</summary>
@@ -300,12 +300,17 @@ function renderEducation(i, labels) {
       <div>
         <h3 class="meta">${labels.certifications}</h3>
         <a href="https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/" target="_blank" rel="noopener">Microsoft Certified: Azure Fundamentals · AZ-900</a>
-        <p>${labels.course}</p>
       </div>
       <div>
         <h3 class="meta">${labels.languages}</h3>
         <p>${labels.spanish}</p>
         <p>${labels.english}</p>
+      </div>
+      <div class="edu-course">
+        <h3>${escape(blockchainCourse.name[i])}</h3>
+        <p>${escape(blockchainCourse.institution[i])} · <time datetime="${blockchainCourse.year}">${blockchainCourse.year}</time></p>
+        <p>${escape(blockchainCourse.summary[i])}</p>
+        <a class="repo" href="${escape(blockchainCourse.presentation.url)}" target="_blank" rel="noopener">${escape(blockchainCourse.presentation.label[i])}</a>
       </div>
     </div>`);
 }

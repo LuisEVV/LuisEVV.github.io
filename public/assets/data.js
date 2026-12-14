@@ -47,9 +47,26 @@ export const profile = [
 // Original interaction count documented in the Steam project's README, under Datos.
 export const steamInteractions = 414809;
 
+export const blockchainCourse = {
+  name: ['University Extension Course in Blockchain Technologies', 'Curso de Extensión Universitaria en Tecnologías Blockchain'],
+  institution: ['University of Málaga', 'Universidad de Málaga'],
+  year: 2025,
+  summary: [
+    'Co-developed an Ethereum-based parliamentary voting system with my team in collaboration with Fortris and presented a live demo at the course closing event.',
+    'Desarrollé en equipo un sistema de votación parlamentaria sobre Ethereum en colaboración con Fortris y presentamos una demo en directo en la clausura del curso.'
+  ],
+  presentation: {
+    url: 'https://decentralizedsecurity.es/clausura-curso-tecnologias-blockchain-universidad-de-malaga-2025#:~:text=Fortris%20%E2%80%93%20Sistema%20de%20votaci%C3%B3n%20parlamentaria%20sobre%20Ethereum',
+    label: ['Read about the live presentation', 'Ver la crónica de la presentación']
+  }
+};
+
 export const projectDetails = {
   game: {
-    demoUrl: 'https://youtu.be/NCfpuJb_X3c',
+    previewLink: {
+      url: 'https://youtu.be/NCfpuJb_X3c',
+      label: ['Watch the SteamRec demo', 'Ver demostración de SteamRec']
+    },
     previewTags: ['Python', 'Pandas', 'Scikit-learn', 'FastAPI'],
     architecture: [
       'An ETL pipeline turns data from the Steam Web and Store APIs into CSV datasets. The hybrid SVD + TF-IDF model is trained offline and saved with Joblib. A FastAPI REST service loads the saved model to serve recommendations to the Streamlit interface.',
@@ -69,6 +86,7 @@ export const projectDetails = {
     ]
   },
   vote: {
+    previewLink: blockchainCourse.presentation,
     tags: [],
     detail: [
       'A parliamentary voting prototype inspired by Spain’s Congress of Deputies. It manages elections, votes and results and connects the mobile interface to a backend, a relational database and the Ethereum Sepolia network with WalletConnect.',
