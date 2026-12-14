@@ -1,5 +1,5 @@
 import { copy, profile, steamInteractions, blockchainCourse, projectDetails, projects, jobs, tools, degrees, stages } from './data.js';
-import { drawIcon, grid, readPalette, startWorld } from './pixels.js';
+import { drawIcon, grid, readPalette, startMascot, startWorld } from './pixels.js';
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
@@ -317,6 +317,7 @@ function renderEducation(i, labels) {
 
 const playground = $('#playground');
 const world = startWorld($('#world'), $('#signal'), motionPreference);
+const mascot = startMascot($('#mascot'), motionPreference);
 const figure = $('.hero-figure');
 const backdrop = document.createElement('canvas');
 backdrop.className = 'hero-grid';
@@ -332,6 +333,7 @@ function drawBackdrop() {
 function redraw() {
   $$('canvas[data-icon]').forEach(drawIcon);
   drawBackdrop();
+  mascot.redraw();
   world.redraw();
 }
 
@@ -382,7 +384,7 @@ function render() {
   $('#navigation').setAttribute('aria-label', labels.navigation);
   $('#menu').setAttribute('aria-label', labels.menu);
   $('#world').setAttribute('aria-label', labels.world);
-  $('.diagram').setAttribute('aria-label', labels.diagram);
+  figure.setAttribute('aria-label', labels.diagram);
   world.setLabels(index ? ['ENTRADA', 'PROCESO', 'SALIDA'] : ['INPUT', 'PROCESS', 'OUTPUT']);
   const stat = `${new Intl.NumberFormat(index ? 'es-ES' : 'en').format(steamInteractions)} ${labels.interactions}`;
   $('#steam-stat').textContent = stat;
@@ -507,4 +509,5 @@ layout.observe(figure);
 layout.observe($('#main'));
 $('#year').textContent = new Date().getFullYear();
 render();
+mascot.start();
 scheduleNav();
